@@ -22,6 +22,8 @@
 
 Optional: check that the download is intact with `sha256sum -c SHA256SUMS`.
 
+Windowsで動作確認済み（Windows環境での自動テスト）/ Tested on Windows (automated tests of the app run on a Windows machine in CI). Details: [docs/unverified.md](docs/unverified.md).
+
 ## What you get
 
 - **Findings**: secret files and secret-looking values, sorted into four levels: must protect / check / probably fine / safe to read. Values are hidden (all hidden by default).
@@ -36,7 +38,7 @@ Optional: check that the download is intact with `sha256sum -c SHA256SUMS`.
 
 | Agent | Output | Levels | Verified on |
 |---|---|---|---|
-| Grok Build | `.grok/config.toml` (project, deny rules), `.grok/sandbox.toml` (Strict, start with `grok --sandbox agent-noentry`), lines for `~/.grok/config.toml` | Basic, Strict (macOS, Linux) | — (Grok 1.0.106 on Linux: the generated rules load, 26 of 26, and the sandbox profile is accepted. The block itself needs a signed-in session and has not been checked.) |
+| Grok Build | `.grok/config.toml` (project, deny rules), `.grok/sandbox.toml` (Strict, start with `grok --sandbox agent-noentry`), lines for `~/.grok/config.toml` | Basic, Strict (macOS, Linux) | — (Grok 1.0.106 on Linux: all the generated rules load (27 of 27 in the check project), and the sandbox profile is accepted. The block itself needs a signed-in session and has not been checked.) |
 | Claude Code | `.claude/settings.json` (project) | Basic, Strict (macOS, Linux, WSL2) | — |
 | Codex | lines for `~/.codex/config.toml` (an `agent-noentry` permission profile) | One profile (sandbox-based) | Linux, codex-cli 0.176.0, 2026-12-11 (`codex sandbox -P agent-noentry` denied reads of .env files at several depths, including from Python) |
 
