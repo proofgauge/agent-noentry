@@ -1,0 +1,18 @@
+{
+  "name": "agent-noentry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline, single-file helper that finds secret files in a project and generates deny settings for AI coding agents (Grok Build, Claude Code, Codex).",
+  "license": "MIT",
+  "author": "proofgauge",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/unit/*.test.js",
+    "e2e": "node scripts/build.js && playwright test",
+    "release": "node scripts/build.js && node scripts/release.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
