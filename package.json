@@ -1,6 +1,6 @@
 {
   "name": "agent-noentry",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Offline, single-file helper that finds secret files in a project and generates deny settings for AI coding agents (Grok Build, Claude Code, Codex).",
   "license": "MIT",

@@ -38,7 +38,7 @@ Windowsで動作確認済み（Windows環境での自動テスト）/ Tested on 
 
 | Agent | Output | Levels | Verified on |
 |---|---|---|---|
-| Grok Build | `.grok/config.toml` (project, deny rules), `.grok/sandbox.toml` (Strict, start with `grok --sandbox agent-noentry`), lines for `~/.grok/config.toml` | Basic, Strict (macOS, Linux) | — (Grok 1.0.106 on Linux: all the generated rules load (27 of 27 in the check project), and the sandbox profile is accepted. The block itself needs a signed-in session and has not been checked.) |
+| Grok Build | `.grok/config.toml` (project, deny rules), `.grok/sandbox.toml` (Strict, start with `grok --sandbox agent-noentry`), lines for `~/.grok/config.toml` | Basic, Strict (macOS, Linux) | **Strict: Linux, grok 1.0.106, 2026-12-11.** With the signed-in Grok Build, agent-noentry's Strict settings stopped every read we tried of 6 fake secret files (`.env` files at several folder depths and a `.pem` file): Grok's own file-reading tool, `cat` and other direct shell reads, and scripts the agent ran itself (Python, Node, copying the file, `source`). Basic stopped the file-reading tool and direct shell reads, but not those scripts: Python, Node and `source` could still read `.env`. So on Linux, choose Strict for Grok Build if you want scripts stopped too. Without agent-noentry's settings, Grok read all 6 files. Only fake values were used. macOS and Windows: not checked. |
 | Claude Code | `.claude/settings.json` (project) | Basic, Strict (macOS, Linux, WSL2) | — |
 | Codex | lines for `~/.codex/config.toml` (an `agent-noentry` permission profile) | One profile (sandbox-based) | Linux, codex-cli 0.176.0, 2026-12-11 (`codex sandbox -P agent-noentry` denied reads of .env files at several depths, including from Python) |
 
@@ -77,7 +77,7 @@ For Codex, the app gives `codex sandbox` commands that run the check directly, w
 
 **Why is .env.example green?** It holds variable names, not values. It helps the agent understand your config. If it contains a real-looking value, it is flagged.
 
-**Basic or Strict?** Basic blocks the agent's file tools and is enough for most people. Strict also uses the sandbox, which stops scripts from reading the files. Your app may then be unable to read .env when the agent runs it.
+**Basic or Strict?** Basic blocks the agent's file tools and is enough for most people. For Grok Build on Linux, Basic does not stop scripts the agent runs itself (for example a small Python program that opens the file), so choose Strict if you want that. Strict also uses the sandbox, which stops scripts from reading the files. Your app may then be unable to read .env when the agent runs it.
 
 **Nothing was found. Am I done?** See *Scope* above for what was checked. Step 5 is still worth doing.
 

@@ -71,7 +71,7 @@
     // step 4
     s4Title: '読ませない設定をもらう',
     s4Lead: 'ここで作るのは「読ませない設定」（AIに「このファイルは読まないで」と伝える設定ファイル）です。使っているAIのタブを選び、コピーかダウンロードして、表示された場所に置きます。',
-    lvEasy: 'かんたん（おすすめ）', lvEasyD: 'AIの道具（ファイルを読む・コマンドを動かす機能）に「このファイルは読まないで」と伝えます。',
+    lvEasy: 'かんたん（おすすめ）', lvEasyD: 'AIの道具（ファイルを読む・コマンドを動かす機能）に「このファイルは読まないで」と伝えます。Linux の Grok Build では、「かんたん」はAIが自分で動かすスクリプト（Python などの小さなプログラム）による読み取りを止めません。それも止めたいときは「しっかり」を選んでください。',
     lvLegend: '守りの強さを選ぶ',
     lvStrong: 'しっかり（上級者向け）', lvStrongD: '加えて、サンドボックス（AIが動かすコマンドを決めた範囲の中だけで動かす、パソコンの仕組み）でも止めます。AIが作ったプログラム経由の読み取りも止まりますが、アプリ自身も .env を読めなくなることがあります。',
     winNote: 'Windowsでは、Claude Code と Grok Build の「しっかり」（サンドボックス）は使えません。「かんたん」の設定を出します。しっかり守りたいときは WSL2（Windowsの中で動くLinux）の中で使ってください。手引書 第5章に手順があります。',
@@ -137,7 +137,7 @@
       3: { s: ['赤は必ず守る、黄は中身を確認、灰はたぶん大丈夫、緑は読ませてOK。', '違うと思ったら「問題なし」。'],
            l: ['赤: キーや鍵である可能性が高いファイルです。次の画面の設定で、AIに読ませないようにします。', '黄: 秘密かもしれません。中身を見て、問題なければ「問題なし」を押します。間違えても「戻る」で取り消せます。', '「git に入っている」と出たら、設定だけでは足りません。キーを作り直してください。', '値は伏せて表示します。下2桁・下4桁を残す表示は画面だけで、コピーや保存には入りません。', '行を右クリック（または「⋯」）すると、場所のコピーや理由の表示ができます。'] },
       4: { s: ['「かんたん」を選び、AIごとに「コピー」か「書き込む」。'],
-           l: ['かんたん: AIの道具からの読み取りを止めます。まずはこれで十分です。', 'しっかり: パソコンの仕組みでも止めます。アプリが .env を読めなくなることがあるので、慣れてから使ってください。', '「書き込む」は新しいファイルを作るときだけ使えます。すでにあるファイルは上書きしないので、内容を貼り付けてください。', 'あなたのパソコン全体の設定（~/ で始まる場所）は、自動では書き込みません。'] },
+           l: ['かんたん: AIの道具からの読み取りを止めます。まずはこれで十分です。Linux の Grok Build では、「かんたん」はAIが自分で動かすスクリプト（Python などの小さなプログラム）による読み取りを止めません。それも止めたいときは「しっかり」を選んでください。', 'しっかり: パソコンの仕組みでも止めます。アプリが .env を読めなくなることがあるので、慣れてから使ってください。', '「書き込む」は新しいファイルを作るときだけ使えます。すでにあるファイルは上書きしないので、内容を貼り付けてください。', 'あなたのパソコン全体の設定（~/ で始まる場所）は、自動では書き込みません。'] },
       5: { s: ['捨てファイルを作り、AIに読ませてみる。読めなければ成功。'],
            l: ['確認用の捨てファイルは本物の秘密ではありません。設定の中に必ず入れてあるので、読めたら設定が効いていません。', '「かんたん」ではスクリプト経由で読めることがあります。これは仕様です。', '結果を選ぶと、うまくいかないときの原因の候補が出ます。', '「未確認」は、作者がその組み合わせを実機でまだ確かめていないという意味です。'] }
     }
@@ -205,7 +205,7 @@
     fix_check: 'Check the contents. If it is fine, press "Mark OK".',
     s4Title: 'Get your settings',
     s4Lead: 'These are "do not read" settings: a settings file that tells your AI tool which files not to read. Pick your tool\'s tab, copy or download the text, and put it where it says.',
-    lvEasy: 'Basic (recommended)', lvEasyD: 'Tells the AI tool\'s own features (reading files, running commands) not to read the files found.',
+    lvEasy: 'Basic (recommended)', lvEasyD: 'Tells the AI tool\'s own features (reading files, running commands) not to read the files found. For Grok Build on Linux, Basic does not stop scripts the agent runs itself (for example a small Python program that opens the file). If you want that stopped too, choose Strict.',
     lvLegend: 'Choose a protection level',
     lvStrong: 'Strict (advanced)', lvStrongD: 'Also blocks with the sandbox (a computer feature that keeps the commands your AI runs inside set limits). Reading through programs the AI writes is stopped too, but your app may not be able to read .env while the AI runs it.',
     winNote: 'On Windows, the Strict level (sandbox) is not available for Claude Code and Grok Build, so Basic settings are shown. For Strict, run them inside WSL2 (Linux on Windows). See chapter 5 of the guide.',
@@ -269,7 +269,7 @@
       3: { s: ['Red: block. Yellow: check. Gray: probably fine. Green: OK to read.', 'If something is wrong, press "Mark OK".'],
            l: ['Red: very likely keys or passwords. The next screen makes settings that block them.', 'Yellow: may be secret. Look inside; if fine, press "Mark OK". Undo brings it back.', '"Committed to git" means settings are not enough: rotate the keys.', 'Values are hidden. "Show last 2/4" applies to the screen only, never to copies or saved files.', 'Right-click a row (or press "⋯") to copy the path or see why it was flagged.'] },
       4: { s: ['Pick Basic, then Copy or Write for each agent.'],
-           l: ['Basic stops the agent\'s tools from reading the files. Start here.', 'Strict also blocks at the OS level. Your app may not read .env while the agent runs it, so use it once you are comfortable.', '"Write to folder" only creates new files. Existing files are never overwritten; paste instead.', 'Files for your whole computer (paths starting with ~/) are never written automatically.'] },
+           l: ['Basic stops the agent\'s tools from reading the files. Start here. For Grok Build on Linux, Basic does not stop scripts the agent runs itself (for example a small Python program that opens the file). If you want that stopped too, choose Strict.', 'Strict also blocks at the OS level. Your app may not read .env while the agent runs it, so use it once you are comfortable.', '"Write to folder" only creates new files. Existing files are never overwritten; paste instead.', 'Files for your whole computer (paths starting with ~/) are never written automatically.'] },
       5: { s: ['Make the test file, ask the agent to read it. If it cannot, it works.'],
            l: ['The test file holds no real secret. It is always in the block list, so if it can be read, the settings are not working.', 'With Basic, a script may still read it. That is expected.', 'Choose a result to see possible causes.', '"Not verified" means the authors have not tested that combination on a real machine yet.'] }
     }

@@ -13,7 +13,8 @@
   // Combinations confirmed on a real machine: agent|os|level -> tool version and date (JST).
   var VERIFIED = {
     'codex|linux|easy': 'codex-cli 0.176.0, 2026-12-11',
-    'codex|linux|strong': 'codex-cli 0.176.0, 2026-12-11'
+    'codex|linux|strong': 'codex-cli 0.176.0, 2026-12-11',
+    'grok|linux|strong': 'grok 1.0.106, 2026-12-11'
   };
 
   function uniq(a) { var o = [], s = {}; a.forEach(function (x) { if (!s[x]) { s[x] = 1; o.push(x); } }); return o; }

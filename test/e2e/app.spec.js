@@ -39,7 +39,15 @@ test('demo flow through all five steps, offline, no errors', async ({ page }) =>
   await page.click('#tab-codex');
   await expect(page.locator('pre.code').first()).toContainText(':workspace_roots');
   await page.click('#b-next');
-  await expect(page.locator('#vb-grok')).toContainText('未確認');
+  await expect(page.locator('#vb-grok')).toContainText('確認済み'); // Grok Build, Linux, Strict: verified 2026-12-11
+  await expect(page.locator('main')).toContainText('grok 1.0.106');
+  await page.click('#b-prev');
+  await page.click('#lv-easy');
+  await page.click('#b-next');
+  await expect(page.locator('#vb-grok')).toContainText('未確認'); // Grok Build Basic is not verified
+  await page.click('#b-prev');
+  await page.click('#lv-strong');
+  await page.click('#b-next');
   await expect(page.locator('#vb-claude')).toContainText('未確認');
   await expect(page.locator('#vb-codex')).toContainText('確認済み');
   await expect(page.locator('main')).toContainText('codex-cli 0.176.0');

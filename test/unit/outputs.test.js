@@ -85,9 +85,9 @@ test('user-level files are paste-only; project files are writable', async () => 
 });
 
 test('only combinations confirmed on a real machine are marked verified (with version and date)', () => {
-  assert.deepEqual(Object.keys(S.VERIFIED).sort(), ['codex|linux|easy', 'codex|linux|strong']);
-  for (const k of Object.keys(S.VERIFIED)) assert.match(S.VERIFIED[k], /codex-cli \d+\.\d+\.\d+, 2026-\d\d-\d\d/);
-  for (const a of AGENTS) for (const o of OSES) for (const l of LEVELS) assert.equal(S.isVerified(a, o, l), a === 'codex' && o === 'linux', a + o + l);
+  assert.deepEqual(Object.keys(S.VERIFIED).sort(), ['codex|linux|easy', 'codex|linux|strong', 'grok|linux|strong']);
+  for (const k of Object.keys(S.VERIFIED)) assert.match(S.VERIFIED[k], /(codex-cli|grok) \d+\.\d+\.\d+, 2026-\d\d-\d\d/);
+  for (const a of AGENTS) for (const o of OSES) for (const l of LEVELS) assert.equal(S.isVerified(a, o, l), (a === 'codex' && o === 'linux') || (a === 'grok' && o === 'linux' && l === 'strong'), a + o + l);
 });
 
 test('Codex glob scan depth covers deep folders (real-tool check showed deeper files are not covered)', async () => {
