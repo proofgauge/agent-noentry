@@ -12,6 +12,15 @@
 - **"Do not read" settings (deny rules)**: lines in the AI tool's settings file that say "never open these files".
 - **Sandbox**: a feature of your computer that keeps the commands the AI runs inside set limits, so even programs the AI writes cannot open the blocked files.
 
+**How this was built (Grok Bot scope)** / 作り方と担当範囲
+
+- **Done by Grok Bot** (xAI's AI assistant, working in its own Linux workspace): the code in `src/`, the build and release scripts, the 36 unit tests and 13 browser tests, the GitHub Actions CI (Linux and Windows), the screenshots and demo GIF, this README and the Japanese guide, and the checks on real agents in [docs/unverified.md](docs/unverified.md). Grok Bot ran those checks itself on Linux with Grok Build 1.0.106 and codex-cli 0.176.0, using fake secrets only.
+- **Done by the project owner, outside Grok Bot:** deciding what to build, and reviewing and approving each release before it was published.
+- **Testing, not adoption:** every result here comes from our own test runs and a scripted walkthrough with simulated personas ([docs/ux_trial](docs/ux_trial/README.md), no real people). We have no outside users or adoption figures to report.
+- Grok Bot がコード・テスト・CI・説明書・実機での確認を担当し、作者は何を作るかの決定と公開前の確認・承認を担当しました。結果はすべて自分たちの検査で、外部での導入実績ではありません。
+
+Project home: [proofgauge.github.io](https://proofgauge.github.io/) · GitHub: [github.com/proofgauge](https://github.com/proofgauge) · X: [@proofgauge](https://x.com/proofgauge)
+
 ![agent-noentry demo](docs/demo.gif)
 
 ## Quick start (3 steps)
